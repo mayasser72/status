@@ -170,6 +170,12 @@
   }
 
   async function getFile(path, conditional) {
+    if (!token) {
+      var raw = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/" + path + "?t=" + Date.now();
+      var res0 = await fetch(raw, { cache: "no-store" });
+      if (!res0.ok) throw new Error("http " + res0.status);
+      return { payload: JSON.parse(await res0.text()) };
+    }
     var headers = apiHeaders();
     if (conditional && etags[path]) headers["If-None-Match"] = etags[path];
     var res = await fetch(API + path + "?ref=" + BRANCH, { headers: headers, cache: "no-store" });
