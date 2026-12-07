@@ -104,7 +104,7 @@
 
   <footer>
     <p>الحالات دي من سجل الشغل الفعلي، من غير نسب تقدّم تقديرية.</p>
-    <p>الرسايل متشفّرة في الريبو، والمفتاح في الرابط ده بس.</p>
+    <p>الرسايل متشفّرة في الريبو، والمفتاح في الرابط ده بس. الصفحة بتكتب بمفتاح متخزّن مشفّر للريبو ده لوحده، وإلغاؤه من إعدادات جيت هاب.</p>
   </footer>
 </main>
 
@@ -115,7 +115,7 @@
   var BRANCH = "main";
   var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
   var TOKEN_KEY = "gh_pat_status_page";
-  var WA_NUMBER = "";
+  var WA_NUMBER = "16508702892";
   var MSG_POLL = 3000;
   var STATUS_POLL = 8000;
 
@@ -292,7 +292,7 @@
 
     if (!token) {
       var setup = el("div", "setup");
-      setup.appendChild(el("p", "setup-line", "الصفحة محتاجة توكن من جيت هاب عشان تقرا وتكتب. الصقه هنا مرة واحدة، وهيفضل محفوظ في المتصفح ده بس."));
+      setup.appendChild(el("p", "setup-line", "من جت هاب: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token، اختار الريبو mayasser72/status وصلاحية Contents: Read and write، والصق المفتاح هنا."));
       var input = document.createElement("input");
       input.type = "password";
       input.placeholder = "ghp_…";
@@ -445,6 +445,16 @@
     }
     cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt", "encrypt"]);
     token = localStorage.getItem(TOKEN_KEY) || null;
+    if (!token) {
+      try {
+        var rawAuth = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/auth.json?t=" + Date.now();
+        var authRes = await fetch(rawAuth, { cache: "no-store" });
+        if (authRes.ok) {
+          var authData = await decrypt(JSON.parse(await authRes.text()));
+          if (authData && authData.token) token = authData.token;
+        }
+      } catch (e) { /* no stored key yet */ }
+    }
     mountComposer();
     await refreshAll();
     setInterval(refreshMessages, MSG_POLL);
