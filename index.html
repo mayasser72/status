@@ -24,100 +24,59 @@
     line-height: 24px;
     -webkit-text-size-adjust: 100%;
   }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 32px 20px 72px;
-  }
-  h1 {
-    margin: 0;
-    font-size: 22px;
-    line-height: 32px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .fact {
-    margin: 4px 0 0;
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-3);
-  }
-  .intro {
-    margin: 12px 0 0;
-    color: var(--ink);
-  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1 { margin: 0; font-size: 22px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+  .fact { margin: 4px 0 0; font-size: 12px; line-height: 20px; color: var(--ink-3); }
+  .intro { margin: 12px 0 0; }
   section { margin-top: 32px; }
-  .label {
-    margin: 0 0 4px;
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-3);
-  }
-  .chat-entry {
-    padding: 12px 0;
-    border-top: 1px solid var(--hair);
-  }
-  .chat-entry:first-of-type { border-top: 0; }
-  .chat-meta {
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-3);
-  }
-  .chat-text {
-    margin: 2px 0 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .row {
-    padding: 16px 0;
-    border-top: 1px solid var(--hair);
-  }
-  .row:first-of-type { border-top: 0; }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 10px;
-  }
+  .label { margin: 0 0 4px; font-size: 12px; line-height: 20px; color: var(--ink-3); }
+  .chat-entry { padding: 12px 0; border-top: 1px solid var(--hair); }
+  .chat-entry:first-child { border-top: 0; }
+  .chat-meta { font-size: 12px; line-height: 20px; color: var(--ink-3); }
+  .chat-text { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .row { padding: 16px 0; border-top: 1px solid var(--hair); }
+  .row:first-child { border-top: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
   .name { font-size: 15px; line-height: 24px; font-weight: 600; }
   .state {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-2);
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; line-height: 20px; color: var(--ink-2); white-space: nowrap;
   }
   .state::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    border: 1px solid currentColor;
-    background: currentColor;
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    border: 1px solid currentColor; background: currentColor;
   }
   .state-run { color: var(--run); }
   .state-wait::before { background: transparent; }
   .state-stop { color: var(--stop); }
   .tag { font-size: 12px; line-height: 20px; color: var(--run); }
   .now { margin: 6px 0 0; }
-  .meta {
-    margin: 4px 0 0;
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-3);
-  }
-  footer {
-    margin-top: 32px;
-    padding-top: 16px;
-    border-top: 1px solid var(--hair);
-    font-size: 12px;
-    line-height: 20px;
-    color: var(--ink-3);
-  }
+  .meta { margin: 4px 0 0; font-size: 12px; line-height: 20px; color: var(--ink-3); }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 12px; line-height: 20px; color: var(--ink-3); }
   footer p { margin: 0 0 6px; }
-  .loading { color: var(--ink-3); }
+
+  .composer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); }
+  .composer textarea {
+    display: block; width: 100%; min-height: 44px; max-height: 180px;
+    padding: 10px 0; border: 0; outline: none; resize: none;
+    font: inherit; color: var(--ink); background: transparent;
+  }
+  .composer textarea::placeholder { color: var(--ink-3); }
+  .composer-actions { display: flex; align-items: center; gap: 12px; }
+  .btn {
+    appearance: none; border: 0; background: transparent; padding: 6px 0;
+    font: inherit; font-weight: 600; color: var(--run); cursor: pointer;
+  }
+  .btn[disabled] { color: var(--ink-3); cursor: default; }
+  .send-state { font-size: 12px; line-height: 20px; color: var(--ink-3); }
+  .setup { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); }
+  .setup-line { margin: 0 0 8px; font-size: 13px; line-height: 22px; color: var(--ink-2); }
+  .setup input {
+    display: block; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--hair);
+    font: inherit; color: var(--ink); background: transparent; outline: none;
+  }
+  .setup input::placeholder { color: var(--ink-3); }
+  .setup-actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
   @media (min-width: 768px) {
     main { padding-top: 48px; }
     .name { font-size: 16px; }
@@ -132,9 +91,10 @@
     <p class="intro">ده الشغل الجاري دلوقتي: سطر لكل تاسك، بحالته وآخر خطوة فيه. المحتوى بيتغير لما خطوة تخلص فعلاً.</p>
   </header>
 
-  <section id="chat-section">
+  <section>
     <p class="label">كلامك معايا</p>
     <div id="chat"></div>
+    <div id="composer-wrap"></div>
   </section>
 
   <section>
@@ -144,16 +104,27 @@
 
   <footer>
     <p>الحالات دي من سجل الشغل الفعلي، من غير نسب تقدّم تقديرية.</p>
-    <p>الكتابة من واتساب، والرد بيظهر هنا.</p>
+    <p>الرسايل متشفّرة في الريبو، والمفتاح في الرابط ده بس.</p>
   </footer>
 </main>
 
 <script>
 (function () {
-  var POLL_MS = 2500;
-  var keyBytes = null;
+  var OWNER = "mayasser72";
+  var REPO = "status";
+  var BRANCH = "main";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
+  var TOKEN_KEY = "gh_pat_status_page";
+  var WA_NUMBER = "";
+  var MSG_POLL = 3000;
+  var STATUS_POLL = 8000;
+
   var cryptoKey = null;
-  var lastPayload = "";
+  var token = null;
+  var state = { tasks: [], updated: "", messages: [] };
+  var etags = {};
+  var rendered = "";
+  var sending = false;
 
   function b64ToBytes(s) {
     s = String(s).replace(/-/g, "+").replace(/_/g, "/");
@@ -163,16 +134,67 @@
     for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
     return out;
   }
-
+  function bytesToB64(bytes) {
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
   function readKey() {
-    var hash = String(location.hash || "");
-    var m = hash.match(/(?:^#|&)k=([A-Za-z0-9_\-]+)/);
+    var m = String(location.hash || "").match(/(?:^#|&)k=([A-Za-z0-9_\-]+)/);
     if (!m) return null;
     try { return b64ToBytes(m[1]); } catch (e) { return null; }
   }
+  async function decrypt(payload) {
+    var plain = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: b64ToBytes(payload.iv) },
+      cryptoKey,
+      b64ToBytes(payload.ct)
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  async function encrypt(value) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv: iv },
+      cryptoKey,
+      new TextEncoder().encode(JSON.stringify(value))
+    );
+    return { v: 1, alg: "A256GCM", iv: bytesToB64(iv), ct: bytesToB64(new Uint8Array(ct)) };
+  }
 
-  function setFact(text) {
-    document.getElementById("fact").textContent = text || "";
+  function apiHeaders(extra) {
+    var h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    if (token) h["Authorization"] = "Bearer " + token;
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+
+  async function getFile(path, conditional) {
+    var headers = apiHeaders();
+    if (conditional && etags[path]) headers["If-None-Match"] = etags[path];
+    var res = await fetch(API + path + "?ref=" + BRANCH, { headers: headers, cache: "no-store" });
+    if (res.status === 304) return { unchanged: true };
+    if (res.status === 401 || res.status === 403) throw new Error("token");
+    if (!res.ok) throw new Error("http " + res.status);
+    var etag = res.headers.get("ETag");
+    if (etag) etags[path] = etag;
+    var body = await res.json();
+    return { sha: body.sha, payload: JSON.parse(atob(String(body.content).replace(/\s/g, ""))) };
+  }
+
+  async function putFile(path, value, sha, message) {
+    var payload = await encrypt(value);
+    var body = { message: message, content: bytesToB64(new TextEncoder().encode(JSON.stringify(payload))), branch: BRANCH };
+    if (sha) body.sha = sha;
+    var res = await fetch(API + path, {
+      method: "PUT",
+      headers: apiHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify(body)
+    });
+    if (res.status === 409) throw new Error("conflict");
+    if (res.status === 401 || res.status === 403) throw new Error("token");
+    if (!res.ok) throw new Error("http " + res.status);
+    return true;
   }
 
   function el(tag, cls, text) {
@@ -181,89 +203,248 @@
     if (text != null) node.textContent = text;
     return node;
   }
-
-  function stateKey(state) {
-    if (state === "شغال") return "run";
-    if (state === "خلص") return "done";
-    if (state === "مستني حد") return "wait";
+  function stateKey(s) {
+    if (s === "شغال") return "run";
+    if (s === "خلص") return "done";
+    if (s === "مستني حد") return "wait";
     return "stop";
   }
+  function clock(iso) {
+    try {
+      var d = iso ? new Date(iso) : new Date();
+      return new Intl.DateTimeFormat("ar-EG", {
+        timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit"
+      }).format(d);
+    } catch (e) { return ""; }
+  }
 
-  function render(data) {
-    setFact(data.updated ? "آخر تحديث " + data.updated : "");
+  function render() {
+    document.getElementById("fact").textContent = state.updated ? "آخر تحديث " + state.updated : "";
 
     var chat = document.getElementById("chat");
-    var messages = Array.isArray(data.chat) ? data.chat : [];
     chat.textContent = "";
+    var messages = state.messages || [];
     if (!messages.length) {
-      chat.appendChild(el("p", "chat-entry loading", "لسه مفيش كلام."));
+      chat.appendChild(el("p", "chat-entry", "لسه مفيش كلام."));
     } else {
-      messages.forEach(function (msg) {
+      messages.forEach(function (m) {
         var wrap = el("div", "chat-entry");
-        var who = msg.role === "agent" ? "مني" : "منك";
-        var meta = who + (msg.task ? " · " + msg.task : "") + (msg.at ? " · " + msg.at : "");
-        wrap.appendChild(el("p", "chat-meta", meta));
-        wrap.appendChild(el("p", "chat-text", msg.text || ""));
+        var who = m.role === "agent" ? "مني" : "منك";
+        var when = m.at ? " · " + clock(m.at) : "";
+        wrap.appendChild(el("p", "chat-meta", who + when));
+        wrap.appendChild(el("p", "chat-text", m.text || ""));
         chat.appendChild(wrap);
       });
     }
 
     var tasks = document.getElementById("tasks");
-    var rows = Array.isArray(data.tasks) ? data.tasks : [];
     tasks.textContent = "";
-    rows.forEach(function (task) {
+    (state.tasks || []).forEach(function (t) {
       var row = el("div", "row");
       var head = el("div", "head");
-      head.appendChild(el("span", "state state-" + stateKey(task.state), task.state));
-      head.appendChild(el("span", "name", task.name));
-      if (task.lead) head.appendChild(el("span", "tag", "اللي بتتابعه"));
+      head.appendChild(el("span", "state state-" + stateKey(t.state), t.state));
+      head.appendChild(el("span", "name", t.name));
+      if (t.lead) head.appendChild(el("span", "tag", "اللي بتتابعه"));
       row.appendChild(head);
-      if (task.now) row.appendChild(el("p", "now", task.now));
-      if (task.changed) row.appendChild(el("p", "meta", "آخر تغيير: " + task.changed));
+      if (t.now) row.appendChild(el("p", "now", t.now));
+      if (t.changed) row.appendChild(el("p", "meta", "آخر تغيير: " + t.changed));
       tasks.appendChild(row);
     });
   }
 
-  function bytesToB64(buf) {
-    var bytes = new Uint8Array(buf);
-    var bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin);
+
+  function waLink(text) {
+    var prefix = "من اللوحة: ";
+    var body = text;
+    if (body.length > 160) body = body.slice(0, 160) + "… (الباقي على الصفحة)";
+    var encoded = encodeURIComponent(prefix + body).replace(/%20/g, "+");
+    return WA_NUMBER
+      ? "https://wa.me/" + WA_NUMBER + "?text=" + encoded
+      : "https://wa.me/?text=" + encoded;
   }
 
-  async function decrypt(payload) {
-    var iv = b64ToBytes(payload.iv);
-    var ct = b64ToBytes(payload.ct);
-    var plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, cryptoKey, ct);
-    return JSON.parse(new TextDecoder().decode(plain));
-  }
-
-  async function tick() {
-    try {
-      var res = await fetch("status.json?t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("http " + res.status);
-      var text = await res.text();
-      if (text === lastPayload) return;
-      var payload = JSON.parse(text);
-      var data = await decrypt(payload);
-      lastPayload = text;
-      render(data);
-    } catch (e) {
-      if (!lastPayload) setFact("مش قادر أقرأ التحديث. هجرّب تاني.");
+  function openWhatsApp(text) {
+    var door = document.getElementById("doorbell");
+    if (door) door.textContent = "";
+    var url = waLink(text);
+    var win = null;
+    try { win = window.open(url, "_blank"); } catch (e) { win = null; }
+    if (!win && door) {
+      var a = document.createElement("a");
+      a.className = "btn";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "افتح واتساب وابعت";
+      door.appendChild(a);
     }
+  }
+
+  function mountComposer() {
+    var wrap = document.getElementById("composer-wrap");
+    wrap.textContent = "";
+
+    if (!token) {
+      var setup = el("div", "setup");
+      setup.appendChild(el("p", "setup-line", "الصفحة محتاجة توكن من جيت هاب عشان تقرا وتكتب. الصقه هنا مرة واحدة، وهيفضل محفوظ في المتصفح ده بس."));
+      var input = document.createElement("input");
+      input.type = "password";
+      input.placeholder = "ghp_…";
+      input.autocomplete = "off";
+      setup.appendChild(input);
+      var actions = el("div", "setup-actions");
+      var save = el("button", "btn", "احفظ");
+      var note = el("span", "send-state", "");
+      save.addEventListener("click", async function () {
+        var value = input.value.trim();
+        if (!value) return;
+        note.textContent = "بيتحقق…";
+        try {
+          var res = await fetch("https://api.github.com/user", { headers: { "Authorization": "Bearer " + value, "Accept": "application/vnd.github+json" } });
+          if (!res.ok) { note.textContent = "التوكن مرفوض."; return; }
+          localStorage.setItem(TOKEN_KEY, value);
+          token = value;
+          mountComposer();
+          refreshAll();
+        } catch (e) {
+          note.textContent = "مش قادر أتأكد من التوكن.";
+        }
+      });
+      actions.appendChild(save);
+      actions.appendChild(note);
+      setup.appendChild(actions);
+      wrap.appendChild(setup);
+      return;
+    }
+
+    var composer = el("div", "composer");
+    var area = document.createElement("textarea");
+    area.rows = 1;
+    area.placeholder = "اكتب هنا";
+    composer.appendChild(area);
+    var bar = el("div", "composer-actions");
+    var btn = el("button", "btn", "ابعت");
+    var st = el("span", "send-state", "");
+    btn.disabled = true;
+    area.addEventListener("input", function () {
+      btn.disabled = !area.value.trim() || sending;
+      area.style.height = "auto";
+      area.style.height = Math.min(area.scrollHeight, 180) + "px";
+    });
+    area.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send();
+      }
+    });
+    btn.addEventListener("click", send);
+
+    async function send() {
+      var text = area.value.trim();
+      if (!text || sending) return;
+      sending = true;
+      btn.disabled = true;
+      st.textContent = "بيتبعت…";
+      try {
+        var attempt = 0;
+        while (true) {
+          var current = await getFile("messages.json", false);
+          var data = await decrypt(current.payload);
+          var messages = Array.isArray(data.messages) ? data.messages : [];
+          messages.push({ id: String(Date.now()), role: "user", text: text, at: new Date().toISOString() });
+          data.messages = messages;
+          data.seq = (Number(data.seq) || 0) + 1;
+          try {
+            await putFile("messages.json", data, current.sha, "message from the page");
+            state.messages = messages;
+            etags["messages.json"] = null;
+            area.value = "";
+            area.style.height = "auto";
+            st.textContent = "";
+            render();
+            openWhatsApp(text);
+            break;
+          } catch (err) {
+            attempt++;
+            if (String(err.message) === "conflict" && attempt < 2) continue;
+            throw err;
+          }
+        }
+      } catch (err) {
+        st.textContent = String(err.message) === "token"
+          ? "التوكن مرفوض. الصقه من جديد."
+          : "ماحصلتش، جرّب تاني.";
+        if (String(err.message) === "token") {
+          localStorage.removeItem(TOKEN_KEY);
+          token = null;
+          mountComposer();
+        }
+      } finally {
+        sending = false;
+        btn.disabled = !area.value.trim();
+      }
+    }
+
+    bar.appendChild(btn);
+    bar.appendChild(st);
+    var door = el("span", "send-state", "");
+    door.id = "doorbell";
+    bar.appendChild(door);
+    composer.appendChild(bar);
+    wrap.appendChild(composer);
+  }
+
+  async function refreshMessages() {
+    try {
+      var got = await getFile("messages.json", true);
+      if (got.unchanged) return;
+      var data = await decrypt(got.payload);
+      state.messages = Array.isArray(data.messages) ? data.messages : [];
+      render();
+    } catch (err) {
+      if (String(err.message) === "token") handleBadToken();
+    }
+  }
+
+  async function refreshStatus() {
+    try {
+      var got = await getFile("status.json", true);
+      if (got.unchanged) return;
+      var data = await decrypt(got.payload);
+      state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+      state.updated = data.updated || "";
+      render();
+    } catch (err) {
+      if (String(err.message) === "token") handleBadToken();
+    }
+  }
+
+  function handleBadToken() {
+    if (!token) return;
+    localStorage.removeItem(TOKEN_KEY);
+    token = null;
+    mountComposer();
+  }
+
+  async function refreshAll() {
+    await refreshStatus();
+    await refreshMessages();
   }
 
   async function start() {
-    keyBytes = readKey();
+    var keyBytes = readKey();
     if (!keyBytes) {
-      setFact("الرابط ناقص.");
+      document.getElementById("fact").textContent = "الرابط ناقص.";
       return;
     }
-    cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
-    await tick();
-    setInterval(tick, POLL_MS);
+    cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt", "encrypt"]);
+    token = localStorage.getItem(TOKEN_KEY) || null;
+    mountComposer();
+    await refreshAll();
+    setInterval(refreshMessages, MSG_POLL);
+    setInterval(refreshStatus, STATUS_POLL);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") tick();
+      if (document.visibilityState === "visible") refreshAll();
     });
   }
 
